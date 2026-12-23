@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قيّم | اكتشف أحلى أماكن مصر</title>
+<meta name="description" content="اكتشف أحلى المطاعم والكافيهات في مدن مصر، وقيّم تجربتك.">
+<meta name="theme-color" content="#ff5c35">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff5c35'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 14c-8 0-14 6-14 14 0 10 14 22 14 22s14-12 14-22c0-8-6-14-14-14z' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='28' r='5' fill='%23ff5c35'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css?v=9">
+</head>
+<body>
+<div class="ambient-bg" aria-hidden="true"></div>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- الهيكل المشترك -->
+<template id="tpl-shell">
+  <div class="shell">
+    <header class="top">
+      <div class="top-in">
+        <a class="logo" href="#/">
+          <i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i>
+          <span class="logo-text">قيّم</span>
+        </a>
+        <nav class="nav-d" aria-label="التنقل">
+          <a href="#/">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+            <span>الرئيسية</span>
+          </a>
+          <a href="#/trending">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-6 1-9z"/></svg>
+            <span>التريند</span>
+          </a>
+          <a href="#/search">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <span>بحث</span>
+          </a>
+          <a href="#/profile">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            <span>حسابي</span>
+          </a>
+        </nav>
+        <div class="tools">
+          <button class="iconbtn theme-toggle" id="themeBtn" aria-label="تغيير المظهر" title="تغيير المظهر">
+            <svg class="ic-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+            <svg class="ic-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main></main>
+    <nav class="bottom" aria-label="التنقل السفلي">
+      <a href="#/"><b><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></b>الرئيسية</a>
+      <a href="#/trending"><b><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3 0-6 1-9z"/></svg></b>التريند</a>
+      <a href="#/search"><b><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></b>بحث</a>
+      <a href="#/profile"><b><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></b>حسابي</a>
+    </nav>
+  </div>
+</template>
+
+<!-- الدخول والتسجيل -->
+<template id="tpl-auth">
+  <div class="auth-wrap anim-fade-up">
+    <div class="auth card">
+      <div class="auth-decor" aria-hidden="true"></div>
+      <div class="logo">
+        <i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i>
+        <span class="logo-text">قيّم</span>
+      </div>
+      <p class="auth-sub" data-fill="sub"></p>
+      <form id="f" novalidate>
+        <div class="field"><label for="u">اسم المستخدم</label><input class="in" id="u" autocomplete="username" placeholder="مثال: ahmed_99" required minlength="3" maxlength="24"></div>
+        <div class="field"><label for="p">كلمة المرور</label><input class="in" id="p" type="password" autocomplete="current-password" placeholder="••••••••" required minlength="6"></div>
+        <div class="field" data-fill="cityfield"><label for="c">مدينتك</label><select class="in" id="c"></select></div>
+        <div class="err" id="e" role="alert"></div>
+        <button class="btn block" id="go"></button>
+      </form>
+      <div class="auth-foot">
+        <p class="mute" data-fill="switch"></p>
+        <p class="mute"><a href="#/" class="ghost-link">تصفّح بدون حساب</a></p>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- الرئيسية -->
+<template id="tpl-home">
+  <section class="hero anim-fade-up">
+    <div class="hero-shapes" aria-hidden="true">
+      <span class="h-orb h-orb-1"></span>
+      <span class="h-orb h-orb-2"></span>
+      <span class="h-orb h-orb-3"></span>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-inner">
+        <div class="hero-top">
+          <span class="hero-badge">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+            دليل المطاعم والكافيهات في مصر
+          </span>
+          <h1 data-fill="title"></h1>
+          <p class="hero-lead">استكشف أفضل المطاعم والكافيهات في 20 مدينة مصرية، واقرأ تقييمات الناس، وشارك تجربتك بسهولة.</p>
+        </div>
+        <form id="hq" class="hero-search">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input class="in" id="hqi" placeholder="بتدور على مطعم، كافيه، أو شارع؟" aria-label="بحث">
+          </div>
+          <button class="btn">
+            <span>ابحث</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <div class="hero-highlights">
+          <span class="hl-pill hl-coral">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            20 مدينة مصرية
+          </span>
+          <span class="hl-pill hl-teal">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+            كافيهات ومطاعم مختارة
+          </span>
+          <span class="hl-pill hl-amber">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>
+            تقييمات مجتمع قيّم
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hv-card hv-card-1">
+          <span class="hv-ic hv-ic-coral">🍽️</span>
+          <div>
+            <b>مطاعم مميزة</b>
+            <span>أحلى أطباق وتجارب</span>
+          </div>
+        </div>
+        <div class="hv-card hv-card-2">
+          <span class="hv-ic hv-ic-teal">☕</span>
+          <div>
+            <b>كافيهات رايقة</b>
+            <span>مذاكرة وقعدة حلوة</span>
+          </div>
+        </div>
+        <div class="hv-card hv-card-3">
+          <span class="hv-ic hv-ic-amber">★</span>
+          <div>
+            <b>تقييمات صادقة</b>
+            <span>قبل ما تخرج</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="filter-section anim-fade-up" style="animation-delay:.06s">
+    <div class="filter-block">
+      <div class="filter-head">
+        <span class="filter-label">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          اختر المدينة
+        </span>
+      </div>
+      <div class="chips" id="cc" role="tablist" aria-label="المدينة"></div>
+    </div>
+    <div class="filter-block">
+      <div class="filter-head">
+        <span class="filter-label">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          تصنيف المكان
+        </span>
+      </div>
+      <div class="chips seg" id="kind">
+        <button class="chip on" data-k="">الكل</button>
+        <button class="chip" data-k="restaurant">مطاعم</button>
+        <button class="chip" data-k="cafe">كافيهات</button>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="sec anim-fade-up" style="animation-delay:.1s">
+    <span class="sec-title"><i class="sec-dot"></i><span data-fill="sec"></span></span>
+    <a href="#/trending" class="sec-link">التريند الآن <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </h2>
+  <div id="list"></div>
+
+  <footer class="ft">
+    <div class="ft-brand">قيّم</div>
+    <p>دليلك الملوّن لاكتشاف أحلى المطاعم والكافيهات في مصر</p>
+  </footer>
+</template>
+
+<!-- البحث -->
+<template id="tpl-search">
+  <div class="page-head anim-fade-up">
+    <span class="hero-badge badge-teal">بحث متقدّم</span>
+    <h1>دوّر على مكانك المفضّل</h1>
+    <p class="mute">فلتر حسب المدينة، النوع، أو الأجواء اللي بتحبها واستكشف اختيارات جديدة.</p>
+  </div>
+
+  <div class="search-layout">
+    <aside class="card search-panel anim-fade-up" style="animation-delay:.05s">
+      <form class="field" id="qf">
+        <label for="q">بحث بالاسم أو العنوان</label>
+        <div class="searchbar-col">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input class="in" id="q" placeholder="مثال: كشري، كافيه، المعادي...">
+          </div>
+          <button class="btn block">بحث</button>
+        </div>
+      </form>
+
+      <div class="fgrid-stack">
+        <div class="field"><label for="ci">المدينة</label><select class="in" id="ci"></select></div>
+        <div class="field"><label for="ty">النوع</label><select class="in" id="ty"></select></div>
+      </div>
+
+      <div class="field">
+        <label>الصفات والأجواء</label>
+        <div class="chips wrap" id="tg"></div>
+      </div>
+
+      <div class="google-box">
+        <p class="mute google-hint">بندوّر في الأماكن المحفوظة الأول. لو مفيش نتايج، تقدر تجيب من خرائط جوجل مرة واحدة.</p>
+        <button type="button" class="btn btn-teal block" id="gbtn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          بحث في خرائط جوجل
+        </button>
+        <div class="mute" id="gmsg"></div>
+      </div>
+    </aside>
+
+    <div class="search-results-col">
+      <div class="results-bar"><span class="results-count" id="cnt"></span></div>
+      <div id="res"></div>
+    </div>
+  </div>
+</template>
+
+<!-- التريند -->
+<template id="tpl-trending">
+  <div class="page-head page-head-warm anim-fade-up">
+    <span class="hero-badge badge-amber">🔥 الأعلى تقييماً</span>
+    <h1 data-fill="heading"></h1>
+    <p class="mute">أكتر الأماكن اللي الناس بتحبها وبتقيّمها في المدينة.</p>
+  </div>
+  <section class="card trend-filters-card anim-fade-up" style="animation-delay:.05s">
+    <div class="filter-block">
+      <div class="filter-head">
+        <span class="filter-label">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          المدينة
+        </span>
+      </div>
+      <div class="chips" id="cc" role="tablist" aria-label="المدينة"></div>
+    </div>
+    <div class="filter-block">
+      <div class="filter-head">
+        <span class="filter-label">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          التصنيف
+        </span>
+      </div>
+      <div class="chips seg" id="tb">
+        <button class="chip on" data-k="">الكل</button>
+        <button class="chip" data-k="restaurant">أفضل المطاعم</button>
+        <button class="chip" data-k="cafe">أفضل الكافيهات</button>
+      </div>
+    </div>
+  </section>
+  <div id="res" class="trend-list"></div>
+</template>
+
+<!-- صفحة المكان -->
+<template id="tpl-place">
+  <a href="javascript:history.back()" class="back-link anim-fade-up">
+    <svg style="transform:scaleX(-1)" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    رجوع
+  </a>
+  <div class="detail">
+    <div class="detail-main anim-fade-up" style="animation-delay:.04s">
+      <div class="gallery">
+        <div class="gmain" data-fill="gmain"></div>
+      </div>
+      <div class="card place-info-card">
+        <div class="place-top-meta">
+          <span class="place-eyebrow" data-fill="kind"></span>
+          <span class="place-pop-slot" data-fill="popbadge"></span>
+        </div>
+        <h1 class="place-title" data-fill="name"></h1>
+        <div class="place-address" data-fill="address"></div>
+        <div class="place-rating-row" data-fill="rating"></div>
+        <div class="row place-tags" data-fill="tags"></div>
+        <div class="row place-actions" data-fill="actions"></div>
+      </div>
+
+      <div class="card rating-summary-card" data-fill="summary"></div>
+    </div>
+
+    <div class="detail-side anim-fade-up" style="animation-delay:.08s">
+      <div class="card review-form-card">
+        <div class="review-form-head">
+          <h2 class="card-title" data-fill="formtitle" style="margin:0"></h2>
+          <span class="hero-badge badge-amber" style="margin:0">شارك رأيك</span>
+        </div>
+        <div class="stars" id="st" role="radiogroup" aria-label="التقييم">
+          <button type="button" data-n="1" aria-label="1 نجوم"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button>
+          <button type="button" data-n="2" aria-label="2 نجوم"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button>
+          <button type="button" data-n="3" aria-label="3 نجوم"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button>
+          <button type="button" data-n="4" aria-label="4 نجوم"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button>
+          <button type="button" data-n="5" aria-label="5 نجوم"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg></button>
+        </div>
+        <div class="field" data-fill="commentfield"><textarea class="in" id="tx" rows="3" maxlength="600" placeholder="احكي تجربتك مع المكان (اختياري)..."></textarea></div>
+        <div class="err" id="e" role="alert"></div>
+        <button class="btn block" id="sv"></button>
+        <p class="mute" id="guestmsg" style="margin:10px 0 14px">سجّل دخول عشان تقدر تضيف تقييمك وتعليقك الحقيقي.</p>
+        <a class="btn block" id="guestlogin" href="#/login">تسجيل الدخول</a>
+      </div>
+
+      <h2 class="sec" style="margin:26px 0 14px">
+        <span class="sec-title"><i class="sec-dot"></i>آراء مستخدمي قيّم (<span data-fill="revcount"></span>)</span>
+      </h2>
+      <div class="reviews-stack" data-fill="reviews"></div>
+
+      <div class="demo-reviews-wrap" data-fill="demo-section"></div>
+    </div>
+  </div>
+</template>
+
+<!-- حسابي -->
+<template id="tpl-profile">
+  <div class="profile-wrap">
+    <div class="card profile-header anim-fade-up">
+      <div class="profile-banner" aria-hidden="true"></div>
+      <div class="profile-header-in">
+        <span class="av av-lg" data-fill="avatar"></span>
+        <div class="profile-meta">
+          <h2 data-fill="username"></h2>
+          <div class="profile-city" data-fill="city"></div>
+        </div>
+        <button class="btn ghost" id="lo">تسجيل الخروج</button>
+      </div>
+    </div>
+
+    <div class="profile-grid anim-fade-up" style="animation-delay:.06s">
+      <div class="card">
+        <h2 class="card-title"><span class="title-dot dot-coral"></span>أضف مكان جديد</h2>
+        <div class="field"><label for="an">اسم المكان</label><input class="in" id="an" placeholder="مثال: كشري التحرير"></div>
+        <div class="fgrid">
+          <div class="field"><label for="at">النوع</label><select class="in" id="at"><option value="restaurant">مطعم</option><option value="cafe">كافيه</option></select></div>
+          <div class="field"><label for="ac">المدينة</label><select class="in" id="ac"></select></div>
+        </div>
+        <div class="field"><label for="aa">العنوان</label><input class="in" id="aa" placeholder="الشارع والحي"></div>
+        <div class="field"><label for="am">لينك خرائط جوجل</label><input class="in" id="am" dir="ltr" placeholder="https://maps.google.com/..."></div>
+        <div class="field"><label for="ai">لينك صورة المكان</label><input class="in" id="ai" dir="ltr" placeholder="https://..."></div>
+        <div class="field"><label>الصفات</label><div class="chips wrap" id="atg"></div></div>
+        <div class="err" id="ae" role="alert"></div>
+        <button class="btn block" id="add">أضف المكان</button>
+      </div>
+
+      <div class="profile-side">
+        <div class="card">
+          <h2 class="card-title"><span class="title-dot dot-teal"></span>إشعاراتي (<span id="ncount"></span> جديد)</h2>
+          <div id="nt"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title"><span class="title-dot dot-amber"></span>تغيير كلمة المرور</h2>
+          <div class="field"><label for="op">الباسورد القديم</label><input class="in" id="op" type="password" autocomplete="current-password"></div>
+          <div class="field"><label for="np">الباسورد الجديد</label><input class="in" id="np" type="password" autocomplete="new-password"></div>
+          <div class="err" id="pe" role="alert"></div>
+          <button class="btn ghost block" id="pw">تغيير الباسورد</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script src="/static/js/core.js?v=9"></script>
+<script src="/static/js/components.js?v=9"></script>
+<script src="/static/js/pages-browse.js?v=9"></script>
+<script src="/static/js/pages-place.js?v=9"></script>
+<script src="/static/js/pages-account.js?v=9"></script>
+<script src="/static/js/router.js?v=9"></script>
+</body>
+</html>

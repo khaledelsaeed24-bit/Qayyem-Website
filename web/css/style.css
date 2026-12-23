@@ -1,10 +1,10 @@
 :root {
-  /* Rich, vibrant Light Mode palette */
+  /* Warm Vanilla & Orange Light Mode Palette */
   --bg: #fffaf5;
   --bg-subtle: #f7f0e8;
   --card: #ffffff;
   --card-tint: #fffdfb;
-  --glass: rgba(255, 252, 248, 0.86);
+  --glass: rgba(255, 252, 248, 0.88);
   --soft: #f5eee6;
   --soft-hover: #ebe1d6;
   --ink: #1a1625;
@@ -13,7 +13,15 @@
   --line: rgba(26, 22, 37, 0.08);
   --line-strong: rgba(26, 22, 37, 0.14);
 
-  /* Brand & harmonious accents */
+  /* Primary Orange */
+  --primary: #ff5c35;
+  --primary-2: #ff853d;
+  --primary-hover: #e84922;
+  --primary-ink: #ffffff;
+  --primary-soft: #fff0eb;
+  --primary-border: rgba(255, 92, 53, 0.24);
+  --primary-ring: rgba(255, 92, 53, 0.22);
+
   --brand: #ff5c35;
   --brand-2: #ff853d;
   --brand-hover: #e84922;
@@ -23,12 +31,14 @@
   --brand-border: rgba(255, 92, 53, 0.24);
   --brand-ring: rgba(255, 92, 53, 0.22);
 
+  /* Fresh Teal Accent (for cafes & secondary actions) */
   --teal: #0d9488;
   --teal-hover: #0f766e;
   --teal-text: #0f766e;
   --teal-soft: #e6f8f5;
   --teal-border: rgba(13, 148, 136, 0.24);
 
+  /* Amber Gold */
   --amber: #f59e0b;
   --amber-text: #b45309;
   --amber-soft: #fef6df;
@@ -45,6 +55,7 @@
   --sh-sm: 0 2px 6px rgba(26, 22, 37, 0.04), 0 1px 2px rgba(26, 22, 37, 0.03);
   --sh-md: 0 10px 26px -6px rgba(26, 22, 37, 0.09), 0 4px 10px -2px rgba(26, 22, 37, 0.04);
   --sh-lg: 0 22px 44px -10px rgba(26, 22, 37, 0.14), 0 8px 18px -4px rgba(26, 22, 37, 0.05);
+  --sh-primary: 0 8px 22px -4px rgba(255, 92, 53, 0.34);
   --sh-brand: 0 8px 22px -4px rgba(255, 92, 53, 0.34);
   --sh-teal: 0 8px 22px -4px rgba(13, 148, 136, 0.28);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -64,6 +75,14 @@
   --mute: #9692a8;
   --line: rgba(255, 255, 255, 0.08);
   --line-strong: rgba(255, 255, 255, 0.15);
+
+  --primary: #ff6e45;
+  --primary-2: #ff9452;
+  --primary-hover: #ff5c35;
+  --primary-ink: #ffffff;
+  --primary-soft: rgba(255, 110, 69, 0.16);
+  --primary-border: rgba(255, 110, 69, 0.3);
+  --primary-ring: rgba(255, 110, 69, 0.28);
 
   --brand: #ff6e45;
   --brand-2: #ff9452;
@@ -92,6 +111,7 @@
   --sh-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
   --sh-md: 0 12px 28px -4px rgba(0, 0, 0, 0.44);
   --sh-lg: 0 24px 48px -8px rgba(0, 0, 0, 0.62);
+  --sh-primary: 0 8px 24px -4px rgba(255, 110, 69, 0.35);
   --sh-brand: 0 8px 24px -4px rgba(255, 110, 69, 0.35);
   --sh-teal: 0 8px 24px -4px rgba(20, 184, 166, 0.26);
 }
@@ -301,9 +321,9 @@ h1, h2, h3 {
 }
 
 .nav-d a.on {
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
-  color: #ffffff;
-  box-shadow: var(--sh-brand);
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #FFFDF8;
+  box-shadow: var(--sh-primary);
 }
 
 .tools {
@@ -395,9 +415,9 @@ main {
 }
 
 .bottom a.on {
-  color: #ffffff;
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
-  box-shadow: var(--sh-brand);
+  color: #FFFDF8;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  box-shadow: var(--sh-primary);
 }
 
 .bottom a.on b { transform: scale(1.06); }
@@ -745,8 +765,8 @@ textarea.in {
   position: relative;
   overflow: hidden;
   border: 1px solid transparent;
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
-  color: var(--brand-ink);
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: var(--primary-ink);
   padding: 11px 22px;
   min-height: 46px;
   border-radius: var(--r-sm);
@@ -758,7 +778,7 @@ textarea.in {
   gap: 8px;
   line-height: 1.3;
   white-space: nowrap;
-  box-shadow: var(--sh-brand);
+  box-shadow: var(--sh-primary);
   transition: transform var(--t), box-shadow var(--t), filter var(--t), border-color var(--t), background-color var(--t);
 }
 
@@ -928,24 +948,28 @@ textarea.in {
 }
 
 .chip:hover {
-  background: var(--brand-soft);
-  color: var(--brand-text);
-  border-color: var(--brand-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary-border);
   transform: translateY(-2px);
+}
+
+[data-theme="dark"] .chip:hover {
+  color: var(--ink);
 }
 
 .chip:active { transform: scale(0.95); }
 
 .chip.on {
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
   border-color: transparent;
-  color: #ffffff;
-  box-shadow: var(--sh-brand);
+  color: #FFFDF8;
+  box-shadow: var(--sh-primary);
 }
 
 .chip.on:hover {
-  filter: brightness(1.04);
-  color: #ffffff;
+  filter: brightness(1.06);
+  color: #FFFDF8;
 }
 
 #tg .chip.on {
@@ -2108,7 +2132,14 @@ footer.ft {
 .ft-brand {
   font-weight: 900;
   font-size: 1.2rem;
-  background: linear-gradient(120deg, var(--brand), var(--amber), var(--teal));
+  background: linear-gradient(120deg, var(--primary), var(--teal), var(--amber));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="dark"] .ft-brand {
+  background: linear-gradient(120deg, var(--amber), var(--brand));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

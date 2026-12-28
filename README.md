@@ -28,31 +28,31 @@
 
 **الرئيسية** — البحث السريع، واختيار المدينة وتصنيف المكان.
 
-![الرئيسية](docs/screenshots/01-home.png)
+![الرئيسية](qayyem-screenshots/01-home.png)
 
 **أحسن الأماكن في المدينة** — كروت الأماكن مع الصورة والتقييم وعدد المقيّمين.
 
-![أحسن الأماكن](docs/screenshots/02-places.png)
+![أحسن الأماكن](qayyem-screenshots/02-places.png)
 
 **كل المدن** — نفس الصفحة بتشتغل على أي مدينة من الـ 20.
 
-![الإسكندرية](docs/screenshots/03-alexandria.png)
+![الإسكندرية](qayyem-screenshots/03-alexandria.png)
 
 **التريند** — ترتيب الأماكن الأكثر تفاعلًا في المدينة.
 
-![التريند](docs/screenshots/04-trending.png)
+![التريند](qayyem-screenshots/04-trending.png)
 
 **البحث** — نتائج البحث مع فلاتر المدينة والنوع والوسوم.
 
-![البحث](docs/screenshots/05-search.png)
+![البحث](qayyem-screenshots/05-search.png)
 
 **صفحة المكان** — بيانات المكان، وتقييمات المستخدمين، ونموذج التقييم.
 
-![صفحة المكان](docs/screenshots/06-place.png)
+![صفحة المكان](qayyem-screenshots/06-place.png)
 
 **الحساب** — بيانات المستخدم، الإشعارات، تغيير كلمة المرور، وإضافة مكان جديد.
 
-![الحساب](docs/screenshots/07-account.png)
+![الحساب](qayyem-screenshots/07-account.png)
 
 ## التشغيل
 

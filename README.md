@@ -1,18 +1,62 @@
-# QAYYEM
+# قيّم · Qayyem
 
-Backend: FastAPI + SQLite. Frontend: HTML, CSS, JavaScript.
+دليل المطاعم والكافيهات في مدن مصر. اكتشف الأماكن، اقرأ تقييمات الناس، وشارك تجربتك.
 
-موقع لتقييم المطاعم والكافيهات في مدن مصر.
+**Backend:** FastAPI + SQLite · **Frontend:** HTML · CSS · JavaScript
 
+---
 
-البحث في خرائط جوجل محتاج مفتاح Scrappa في ملف `scrappa.key.txt` ( تمت اضافه مفتاح للاختبار ) 
-من غير مفتاح، الموقع شغال عادي والبحث بيدور في الأماكن المحفوظة في داتابيز بس.
+## عن المشروع
 
+قيّم موقع لتقييم المطاعم والكافيهات في مدن مصر. بيجيب بيانات الأماكن من خرائط جوجل، بيعرضها مقسّمة على المدن والأنواع، وبيسمح لأي مستخدم إنه يقيّم المكان ويكتب رأيه فيه.
 
+الموقع بيغطي **20 مدينة مصرية**، وكل مدينة ليها صفحة بتجمع أحسن الأماكن فيها، وصفحة تريند بترتّب الأماكن اللي الناس بتتفاعل معاها أكتر في المدينة.
 
-## How to run?
+## المميزات
 
-Requires Python 3.10+. From the project folder in CMD:
+- **اختيار المدينة:** 20 مدينة مصرية، وكل مدينة ليها صفحتها المستقلة.
+- **تصنيف الأماكن:** مطاعم وكافيهات، مع فلتر بالوسوم (هادئ، عالي، مناسب للمذاكرة، أسعار اقتصادية).
+- **صفحة المكان:** صورة المكان، العنوان، لينك خرائط جوجل، متوسط تقييم جوجل، وتقييمات المستخدمين.
+- **التقييم:** تقييم بالنجوم مع تعليق، وإمكانية تعديل التقييم بعد إرساله، واقتراحات تعليقات جاهزة.
+- **التريند:** ترتيب الأماكن الأكثر تقييمًا وتفاعلًا في كل مدينة.
+- **البحث:** بحث بالاسم أو العنوان، مع فلترة بالمدينة والنوع والوسوم.
+- **حساب المستخدم:** تسجيل ودخول، تغيير كلمة المرور، إضافة مكان جديد، والإشعارات.
+- **المشاركة:** مشاركة المكان أو فتحه مباشرة في خرائط جوجل.
+- واجهة عربية بالكامل (RTL).
+
+## لقطات من الموقع
+
+**الرئيسية** — البحث السريع، واختيار المدينة وتصنيف المكان.
+
+![الرئيسية](docs/screenshots/01-home.png)
+
+**أحسن الأماكن في المدينة** — كروت الأماكن مع الصورة والتقييم وعدد المقيّمين.
+
+![أحسن الأماكن](docs/screenshots/02-places.png)
+
+**كل المدن** — نفس الصفحة بتشتغل على أي مدينة من الـ 20.
+
+![الإسكندرية](docs/screenshots/03-alexandria.png)
+
+**التريند** — ترتيب الأماكن الأكثر تفاعلًا في المدينة.
+
+![التريند](docs/screenshots/04-trending.png)
+
+**البحث** — نتائج البحث مع فلاتر المدينة والنوع والوسوم.
+
+![البحث](docs/screenshots/05-search.png)
+
+**صفحة المكان** — بيانات المكان، وتقييمات المستخدمين، ونموذج التقييم.
+
+![صفحة المكان](docs/screenshots/06-place.png)
+
+**الحساب** — بيانات المستخدم، الإشعارات، تغيير كلمة المرور، وإضافة مكان جديد.
+
+![الحساب](docs/screenshots/07-account.png)
+
+## التشغيل
+
+محتاج Python 3.10 أو أحدث. من فولدر المشروع في الـ CMD:
 
 ```bat
 python -m venv .venv
@@ -21,18 +65,28 @@ pip install -r requirements.txt
 python -m uvicorn app.main:app --port 8000
 ```
 
-## Screenshots
-![Home page](docs/screenshots/01-home.png)
-Home: top-rated places in the selected city, with city and type filters.
+بعدها افتح <http://127.0.0.1:8000>.
 
-![Browse with filters](docs/screenshots/02-browse-filters.png)
-Browse: the filter panel - city, type and tags - over the stored places.
+## المتغيرات البيئية
 
-![Place page](docs/screenshots/03-place.png)
-Place page: photo, address, Google rating and the review form.
+| المتغير | إلزامي | الوصف |
+| --- | --- | --- |
+| `SCRAPPA_API_KEY` | اختياري | مفتاح Scrappa المستخدم في البحث على خرائط جوجل |
 
-![Account page](docs/screenshots/04-account.png)
-Account: profile, password change, adding a place, and notifications.
+المفتاح بيتقرأ من متغير البيئة ومش متخزّن في المشروع:
 
-![Search](docs/screenshots/05-search.png)
-Search: results for a keyword from the stored places.
+```bat
+set SCRAPPA_API_KEY=your_key_here
+```
+
+```bash
+export SCRAPPA_API_KEY=your_key_here
+```
+
+من غير مفتاح، الموقع شغال عادي والبحث بيدور في الأماكن المحفوظة في الداتابيز بس.
+
+## التقنيات
+
+- **FastAPI** — طبقة الـ API وخدمة الصفحات.
+- **SQLite** — تخزين الأماكن والتقييمات والمستخدمين.
+- **HTML / CSS / JavaScript** — الواجهة، من غير أي framework.
